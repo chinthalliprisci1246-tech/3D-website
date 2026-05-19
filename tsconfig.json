@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "components/Navbar.tsx", "app/page.tsx", "app/layout.tsx", "components/models/Macbook-14.jsx", "components/models/Macbook-16.jsx", "components/models/Macbook.jsx"  ],
   "exclude": ["node_modules"]
 }
