@@ -1,29 +1,31 @@
 "use client";
 import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
 
 const Hero = () => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 2;
-    }
+    if (videoRef.current) videoRef.current.playbackRate = 2;
+
+    gsap.fromTo(
+      contentRef.current,
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 1, ease: "power3.out", delay: 0.2 }
+    );
   }, []);
 
   return (
-    <section id="hero "className="min-h-screen pt-16 flex flex-col items-center justify-center text-center px-5" >
-      <h1 className="text-xl font-bold text-white  lg:pt-5 ">MacBook Pro</h1>
-      <img src="/title.png" alt="MacBook Title" />
+    <section id="hero">
+      <div ref={contentRef}>
+        <h1>MacBook Pro</h1>
+        <img src="/title.png" alt="MacBook Title" />
+      </div>
 
-      <video
-        ref={videoRef}
-        src="/videos/hero.mp4"
-        autoPlay
-        muted
-        playsInline
-        
-      />
-      <button className="bg-white rounded-lg px-8 hover:bg-fuchsia-400 text-black cursor-pointer">Buy</button>
+      <video ref={videoRef} src="/videos/hero.mp4" autoPlay muted playsInline />
+
+      <button>Buy</button>
       <p>From $1599 or $133/mo for 12 months</p>
     </section>
   );
